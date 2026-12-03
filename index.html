@@ -63,7 +63,6 @@ header.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);
   color:var(--accent);background:var(--p-bg);border:1px solid var(--accent-line);
   padding:5px 13px;border-radius:999px;letter-spacing:.02em}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge .bdot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .badge .bsep{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;opacity:.7;flex:none}
 .badge.venue{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
 h1.title{font-size:clamp(30px,5vw,50px);margin:20px 0 6px;letter-spacing:-.02em}
@@ -79,6 +78,12 @@ h1.title{font-size:clamp(30px,5vw,50px);margin:20px 0 6px;letter-spacing:-.02em}
 .btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 18px rgba(106,90,224,.18);border-color:var(--accent-line)}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn.primary:hover{background:var(--accent-dark)}
+.btn.arxiv{background:#b31b1b;color:#fff;border-color:#b31b1b}
+.btn.hf{background:#ffd21e;color:#1f1f1f;border-color:#f2c200}
+.btn.gh{background:#181717;color:#fff;border-color:#181717}
+.btn.pkr{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.explore{background:#0a7ea4;color:#fff;border-color:#0a7ea4}
+.btn.arxiv:hover,.btn.hf:hover,.btn.gh:hover,.btn.pkr:hover,.btn.explore:hover{filter:brightness(.92)}
 .btn svg{width:17px;height:17px}
 
 /* ---------- stat strip ---------- */
@@ -445,16 +450,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify
   <div class="wrap">
     <div class="hero-head">
     <div class="badges">
-      <span class="badge venue">★ Accepted at NeurIPS 2026</span>
-      <span class="badge"><span class="bdot"></span>Open dataset<span class="bsep"></span>benchmark<span class="bsep"></span>model</span>
+      <span class="badge venue">★ NeurIPS 2026</span>
+      <span class="badge">Open dataset<span class="bsep"></span>benchmark<span class="bsep"></span>model</span>
     </div>
     <h1 class="title">OpenMedReason</h1>
     <p class="subtitle">Scientific reasoning supervision for medical vision–language models</p>
 
     <div class="authors">
-      Negin Baghbanzadeh<sup>1,2</sup> · Pritam Sarkar<sup>2,3</sup> · Michael Colacci<sup>4,5</sup> ·
-      Abeer Badawi<sup>1,2</sup> · Adibvafa Fallahpour<sup>2,4,6,7</sup> · Arash Afkanpour<sup>2</sup> ·
-      Leonid Sigal<sup>2,3</sup> · Ali Etemad<sup>8</sup> · Elham Dolatabadi<sup>1,2</sup>
+      Negin Baghbanzadeh<sup>1,2</sup>, Pritam Sarkar<sup>2,3</sup>, Michael Colacci<sup>4,5</sup>,
+      Abeer Badawi<sup>1,2</sup>, Adibvafa Fallahpour<sup>2,4,6,7</sup>, Arash Afkanpour<sup>2</sup>,<br>
+      Leonid Sigal<sup>2,3</sup>, Ali Etemad<sup>8</sup>, Elham Dolatabadi<sup>1,2</sup>
     </div>
     <div class="affil">
       <sup>1</sup>York University &nbsp; <sup>2</sup>Vector Institute &nbsp; <sup>3</sup>University of British Columbia &nbsp;
@@ -463,20 +468,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify
     </div>
 
     <div class="btns">
-      <a class="btn primary" href="https://arxiv.org/abs/2606.12169" target="_blank" rel="noopener">
+      <a class="btn arxiv" href="https://arxiv.org/abs/2606.12169" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
         Paper (arXiv)
       </a>
-      <a class="btn" href="https://huggingface.co/datasets/neginb/OpenMedReason" target="_blank" rel="noopener">🤗 Dataset</a>
-      <a class="btn" href="https://huggingface.co/datasets/neginb/OpenMedReason" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+      <a class="btn hf" href="https://huggingface.co/datasets/neginb/OpenMedReason" target="_blank" rel="noopener">🤗 Dataset</a>
+      <a class="btn gh" href="https://github.com/Negiiiin/OpenMedReason" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         Code
       </a>
-      <a class="btn" href="#pkr">
+      <a class="btn pkr" href="#pkr">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
         PKR benchmark
       </a>
-      <a class="btn" href="#explore">
+      <a class="btn explore" href="#explore">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         Explore examples
       </a>
